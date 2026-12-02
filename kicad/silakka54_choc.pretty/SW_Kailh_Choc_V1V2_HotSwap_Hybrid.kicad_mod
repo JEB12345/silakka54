@@ -332,5 +332,27 @@
 		(roundrect_rratio 0.2)
 		(uuid "9778d5d4-86dc-4ddf-aacf-75aa3af46d09")
 	)
+	(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+		(offset
+			(xyz -0.2 -0.1 -0.1)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 0 180)
+		)
+	)
+	(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+		(offset
+			(xyz 0 0 4.3)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 0 180)
+		)
+	)
 	(embedded_fonts no)
 )

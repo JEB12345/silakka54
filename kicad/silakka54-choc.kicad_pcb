@@ -363,7 +363,7 @@
 			(uuid "051661c3-546e-4ade-b78e-b42e7cb4c61a")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -728,7 +728,7 @@
 			(uuid "5e8f61cf-4c4b-4c73-9280-5f50d2072acb")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1011,7 +1011,7 @@
 			(uuid "34c4fa84-8bc9-41f8-8650-272e8652fcb8")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1362,6 +1362,28 @@
 			(net "COL3")
 			(uuid "b5554820-3c20-4a33-8fe0-d31e6376339b")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "ScottoKeebs_Components:Diode_DO-35"
@@ -1635,7 +1657,7 @@
 			(uuid "497a6837-ceda-499d-9b10-8de0417e868c")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1986,6 +2008,28 @@
 			(net "COL4")
 			(uuid "93889828-e8a6-4dd2-a5c5-4e33d241e8ce")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
@@ -2327,6 +2371,28 @@
 			(net "COL4")
 			(uuid "02a3d403-a51c-4312-967f-5b99b780f8c9")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
@@ -2667,6 +2733,28 @@
 			(roundrect_rratio 0.2)
 			(net "COL5")
 			(uuid "06134652-13f6-4d3a-bc52-899f7b9fc587")
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -3091,6 +3179,28 @@
 			(net "COL3")
 			(uuid "c35d926b-9498-4157-b3a1-1a4bfadc65fa")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "ScottoKeebs_Components:Diode_DO-35"
@@ -3364,7 +3474,7 @@
 			(uuid "1c88a8d6-b8c3-4f09-a390-8b26768e14d5")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3715,6 +3825,28 @@
 			(net "COL4")
 			(uuid "f647ef1e-23df-4e47-84c7-8aa4310481e0")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "ScottoKeebs_Components:Diode_DO-35"
@@ -3988,7 +4120,7 @@
 			(uuid "219b497d-98f6-4b8a-8071-ac1ebd1b5f00")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4271,7 +4403,7 @@
 			(uuid "41b7b2f5-bddb-45be-909f-c01f977045a2")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4636,7 +4768,7 @@
 			(uuid "63c56b29-2a66-400d-8e86-f31a9cb0f90d")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4986,6 +5118,28 @@
 			(roundrect_rratio 0.2)
 			(net "COL2")
 			(uuid "a263f4df-f0d7-40a2-8663-8d510990b9e6")
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -5340,6 +5494,28 @@
 			(net "COL4")
 			(uuid "5d2c0ff7-05fa-4afa-a17d-a60682cd3a0d")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
@@ -5681,6 +5857,28 @@
 			(net "COL4")
 			(uuid "d7976a6e-3ed8-4515-ba9f-9a6113ac9e77")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
@@ -6021,6 +6219,28 @@
 			(roundrect_rratio 0.2)
 			(net "COL1")
 			(uuid "7520f6d4-01ad-4725-9a76-0911cbf827c5")
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -6471,9 +6691,9 @@
 			(uuid "365fbc54-f6be-4573-82a8-9c3cfe506bd1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_3.5mm_PJ320D_Horizontal.wrl"
+		(model "${KIPRJMOD}/3dmodels/ShouHan_PJ-320D.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -6.98 0 2.55)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -6754,7 +6974,7 @@
 			(uuid "0ecc7ddb-f78f-44e3-bec8-8bcc005afd10")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7119,7 +7339,7 @@
 			(uuid "da917178-b966-4870-b089-f3f540c25c2e")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7484,7 +7704,7 @@
 			(uuid "ad1af878-c1d8-4cbd-89ef-751490de4658")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7835,6 +8055,28 @@
 			(net "COL0")
 			(uuid "b22cc290-6c2a-4799-9ec9-d52b63588706")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
@@ -8175,6 +8417,28 @@
 			(roundrect_rratio 0.2)
 			(net "COL3")
 			(uuid "79e791f0-4012-4be2-964c-8c0942a81067")
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -8611,6 +8875,28 @@
 			(net "COL5")
 			(uuid "46e1b635-8eee-4f09-9441-942bae81e878")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
@@ -8951,6 +9237,28 @@
 			(roundrect_rratio 0.2)
 			(net "COL1")
 			(uuid "4e830147-934a-4034-9f3a-dcbd5cbfa267")
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -9293,6 +9601,28 @@
 			(net "COL0")
 			(uuid "2c7abf9a-2b52-4aa0-a86b-ced73dcc7d8d")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
@@ -9633,6 +9963,28 @@
 			(roundrect_rratio 0.2)
 			(net "COL3")
 			(uuid "ec33e1bc-83e7-452b-9732-c5d13c5adac0")
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -9975,6 +10327,28 @@
 			(net "COL0")
 			(uuid "3ec45b50-44ba-4516-bb10-802b4df950e1")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "ScottoKeebs_Components:Diode_DO-35"
@@ -10248,7 +10622,7 @@
 			(uuid "bf6aac75-8980-4b08-b7fd-5a41f5eabf41")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10531,7 +10905,7 @@
 			(uuid "d7500870-085d-40ae-bd55-ad0c3ed6243e")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10896,7 +11270,7 @@
 			(uuid "e78f2eb1-9ea3-4723-a4a8-30f73f904a63")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11278,7 +11652,7 @@
 			(uuid "5ade439f-08b2-42e2-a6d1-d4a553030b42")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS_KICAD}/3dmodels/ScottoKeebs_MCU.3dshapes/RP2040_Zero.step"
+		(model "${KIPRJMOD}/3dmodels/RP2040_Zero.step"
 			(offset
 				(xyz 0 0.6 0)
 			)
@@ -11629,6 +12003,28 @@
 			(net "COL1")
 			(uuid "9dbfc226-c98d-4d3b-aad0-242fa8b15b10")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "ScottoKeebs_Components:Diode_DO-35"
@@ -11902,7 +12298,7 @@
 			(uuid "7a7c56d5-465e-4a86-aa31-85335a8213c5")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12267,7 +12663,7 @@
 			(uuid "a70f9e6c-df95-4f42-9b2f-25322220d5a5")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12618,6 +13014,28 @@
 			(net "COL1")
 			(uuid "d2bffc85-9e48-4f59-a015-76f5e6ce22cd")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "ScottoKeebs_Components:Diode_DO-35"
@@ -12891,7 +13309,7 @@
 			(uuid "becd9902-6c6f-4c85-bd60-69313031959f")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13174,7 +13592,7 @@
 			(uuid "bec5818e-6979-4698-bc8a-0d13569f9fe1")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13525,6 +13943,28 @@
 			(net "COL2")
 			(uuid "dce16b6a-f28c-4117-a646-9fb94046e1c3")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
@@ -13865,6 +14305,28 @@
 			(roundrect_rratio 0.2)
 			(net "COL5")
 			(uuid "c8240394-9d4b-4e0c-86cd-d503332639ca")
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -14207,6 +14669,28 @@
 			(net "COL5")
 			(uuid "d67af662-263e-4e64-b45f-8a69e80c896d")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "ScottoKeebs_Components:Diode_DO-35"
@@ -14480,7 +14964,7 @@
 			(uuid "d5ea04cb-8390-4672-9853-423cfb31b2c1")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14763,7 +15247,7 @@
 			(uuid "d4c83d2d-690c-483e-b7ff-bb1c945182b5")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15046,7 +15530,7 @@
 			(uuid "8f5986a9-d280-47d6-b968-2d286dffe532")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15329,7 +15813,7 @@
 			(uuid "cb94018a-d262-4054-ad0c-3b5273da36e0")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15680,6 +16164,28 @@
 			(net "COL3")
 			(uuid "b2bc3fd9-8c1d-414b-ac10-4a91a8ba843a")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
@@ -16020,6 +16526,28 @@
 			(roundrect_rratio 0.2)
 			(net "COL5")
 			(uuid "5941f1fd-b657-4855-924d-2532dbc996b3")
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -16362,6 +16890,28 @@
 			(net "COL2")
 			(uuid "ce5a931e-304b-4a6d-9cf8-6ddded79ab03")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "ScottoKeebs_Components:Diode_DO-35"
@@ -16635,7 +17185,7 @@
 			(uuid "ce898d5b-9ea9-44db-b744-b4466c000f69")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16986,6 +17536,28 @@
 			(net "COL2")
 			(uuid "09429c99-6bf4-44d0-aa54-685ef9835aef")
 		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "ScottoKeebs_Components:Diode_DO-35"
@@ -17259,7 +17831,7 @@
 			(uuid "8ed55122-8d63-402b-9d89-49485436b297")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17542,7 +18114,7 @@
 			(uuid "5891f9b1-a959-47b8-8e51-faf56fac5909")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17825,7 +18397,7 @@
 			(uuid "68971de0-0c33-4649-8b4c-cf6a9c505a78")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18108,7 +18680,7 @@
 			(uuid "80e78975-9097-4258-ad18-9e3031f049b3")
 		)
 		(embedded_fonts no)
-		(model "${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35.step"
+		(model "${KIPRJMOD}/3dmodels/Diode_DO-35.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18458,6 +19030,28 @@
 			(roundrect_rratio 0.2)
 			(net "COL0")
 			(uuid "9aecce8e-a838-40ac-917e-d83687fd96a0")
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
+			(offset
+				(xyz -0.2 -0.1 -0.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
+			(offset
+				(xyz 0 0 4.3)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 180)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -18927,9 +19521,9 @@
 			(uuid "e92dd72a-3158-46bf-a697-cbf76a775b8c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_3.5mm_PJ320D_Horizontal.wrl"
+		(model "${KIPRJMOD}/3dmodels/ShouHan_PJ-320D.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -6.98 0 2.55)
 			)
 			(scale
 				(xyz 1 1 1)
