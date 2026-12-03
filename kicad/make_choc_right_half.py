@@ -1,101 +1,199 @@
 #!/usr/bin/env python3
-"""Mirror the silakka54-choc left-half PCB into the right half.
+"""Build the silakka54-choc right half by mirroring the left half's placements.
 
-The board's own silkscreen states the right half is built by flipping this PCB
-(B.SilkS: "Flip the controller!  RIGHT SIDE"), so the right half is the x mirror
-of the layout with every footprint on the opposite copper side - KiCad's flip
-semantics (FOOTPRINT::Flip about a vertical axis).
+Mirroring the placements, not the footprints. KiCad's FOOTPRINT::Flip is a 180
+degree rotation about a vertical axis: a rigid motion, so a flipped board is
+congruent to the original. Viewed from its key side it looks exactly like the
+left half's top view, which is two left-handed halves, and it also moves the
+hotswap sockets onto the key side (the Choc footprint keeps its pads on the
+opposite face of whichever side it is placed on).
 
-Mirror axis: x = 97.63125 mm, the centre of the board outline, so the mirrored
-board keeps the same board coordinates as the left one.
+Mirroring the footprint artwork instead is not buildable here. The Choc socket
+and switch pair is handed: the two Ø3 clip holes sit at footprint-local
+(0, 5.9) and (-5, 3.8) with the solder tabs at (3.7, 5.9) and (-8.7, 3.8), and
+no in-plane rotation reproduces the mirror image of that feature set, so a
+mirrored footprint would have holes where the part has none. Every footprint is
+therefore placed rigidly: mirrored x, angle replaced by 180 - angle, which sends
+each pad axis the way the mirrored pad axis would go. That is exact for the parts
+symmetric about their own long axis (diode, jack body) and the closest a rigid
+part can get to the handed switch. The mounting holes that the mirrored
+footprints land under get slid clear by relax_cutouts(), the same routine
+make_choc_variant.py uses for that.
 
-Footprints, tracks, vias, drawings and text go through the pcbnew API (it knows
-how a flipped footprint is stored).  Zone outlines and their filled contours are
-mirrored in the saved s-expression: ZONE::SetOutline leaves stale fills and
-crashes the writer.  A mirrored layout has exactly the mirrored fill contours,
-so mirroring the stored points is exact.
+The MCU is the one footprint kept at its original angle, for two reasons. Its
+pad-free end (footprint-local -y, the RP2040 Zero's USB-C) has to keep pointing
+out of the board edge that mirroring in x leaves where it is, and 180 - angle
+would swing it round to face into the board. And ScottoKeebs_MCU:RP2040_Zero
+staggered its pads with per-pad rotations and Ø1 drill offsets - (at 7.62 10.16
+180) beside (at 5.08 10.16 90) - so a rotated copy puts the 2.5 mm wide pads on
+top of their neighbours: 0.04 mm clearance instead of 1.04 mm.
+
+Mirror axis: x = 97.63125 mm, the centre of the board outline, so the right half
+keeps the same board coordinates as the left one.
+
+Per item:
+  * switches: mirrored placement, angle 180 - angle, copper side unchanged, so
+    the sockets keep their pads on B.Cu and the keys stay on the F.Cu side.
+  * MCU: mirrored placement, angle negated, which for this board leaves it at 0.
+  * jacks: same angle rule, which keeps the PJ320D plug opening (local -x)
+    pointing out of the mirrored board edge, plus a copper-side swap. The board
+    carries Jack_3.5mm_PJ320D_Horizontal twice at one spot - J1 with R1=TX/T=RX
+    and J2 with R1=RX/T=TX - and a builder populates one. A straight TRRS cable
+    needs the net-swapped copy on the populated side, so J2 moves to F.Cu with
+    its pads, matching which jack the flipped MX half populates. Pad layer names
+    are relative to the footprint's side, so they move with it.
+  * tracks and vias are dropped: a rigid placement does not mirror pad positions,
+    so the left routing cannot follow it. Route the result with choc_autoroute.py.
+  * zone: outline mirrored, stored fill dropped; kicad-cli pcb drc --refill-zones
+    recomputes it.
+  * silkscreen and drawings: mirrored geometry, angle 180 - angle for text so each
+    label still reads the same way and still sits on the same side of its anchor.
+    The two board labels are rewritten: this half is not a flipped copy, so
+    "Flip the controller! RIGHT SIDE" on B.SilkS would send a builder to the
+    wrong face.
+
+Everything goes through the s-expression, the way choc_keycentres.py does it.
 
 Run from the kicad/ directory:  python3 make_choc_right_half.py
-Run it after populate_3d_models.py: the flip carries the 3D model entries over,
-so the right half comes out populated too.
 """
-import re
 import sys
+from pathlib import Path
 
-import pcbnew
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from make_choc_variant import dump, kid, kids, num, parse, prop  # noqa: E402
+from make_choc_variant import relax_cutouts  # noqa: E402
 
 SRC_PCB = "silakka54-choc.kicad_pcb"
 OUT_PCB = "silakka54-choc-right.kicad_pcb"
-CX = 97631250  # 97.63125 mm in nanometres
+CX = 97.63125
+
+JACK_FP = "Connector_Audio:Jack_3.5mm_PJ320D_Horizontal"
+JACK_MODEL = "3dmodels/ShouHan_PJ-320D.step"
+MCU_FP = "ScottoKeebs_MCU:RP2040_Zero"
+LABELS = {
+    "silakka54 rev 1\\n\\nLEFT SIDE": "silakka54 rev 1\\n\\nRIGHT SIDE",
+    "Flip the controller!\\n\\nRIGHT SIDE": "Choc right half\\n\\nDo not flip",
+}
 
 
 def mx(x):
     return 2 * CX - x
 
 
-src_pcb = sys.argv[1] if len(sys.argv) > 1 else SRC_PCB
-out_pcb = sys.argv[2] if len(sys.argv) > 2 else OUT_PCB
-
-board = pcbnew.LoadBoard(src_pcb)
-
-for fp in board.GetFootprints():
-    fp.Flip(pcbnew.VECTOR2I(CX, fp.GetPosition().y), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
-
-SWAP = {pcbnew.F_Cu: pcbnew.B_Cu, pcbnew.B_Cu: pcbnew.F_Cu}
-
-for t in board.GetTracks():
-    s, e = t.GetStart(), t.GetEnd()
-    t.SetStart(pcbnew.VECTOR2I(mx(s.x), s.y))
-    t.SetEnd(pcbnew.VECTOR2I(mx(e.x), e.y))
-    if type(t).__name__ == "PCB_TRACK" and t.GetLayer() in SWAP:
-        t.SetLayer(SWAP[t.GetLayer()])
-
-SWAP.update({pcbnew.F_SilkS: pcbnew.B_SilkS, pcbnew.B_SilkS: pcbnew.F_SilkS,
-             pcbnew.F_Mask: pcbnew.B_Mask, pcbnew.B_Mask: pcbnew.F_Mask,
-             pcbnew.F_Paste: pcbnew.B_Paste, pcbnew.B_Paste: pcbnew.F_Paste,
-             pcbnew.F_CrtYd: pcbnew.B_CrtYd, pcbnew.B_CrtYd: pcbnew.F_CrtYd,
-             pcbnew.F_Fab: pcbnew.B_Fab, pcbnew.B_Fab: pcbnew.F_Fab})
-
-for d in board.GetDrawings():
-    V = pcbnew.VECTOR2I
-    m = lambda p: V(mx(p.x), p.y)
-    if d.GetLayer() in SWAP:
-        d.SetLayer(SWAP[d.GetLayer()])
-    if type(d).__name__ == "PCB_TEXT":
-        d.SetMirrored(d.GetLayer() in (pcbnew.B_SilkS, pcbnew.B_Fab, pcbnew.B_CrtYd))
-        d.SetTextX(mx(d.GetTextPos().x))
-        d.SetTextAngleDegrees(-d.GetTextAngleDegrees())
-        continue
-    kind = d.GetShape()
-    if kind == pcbnew.SHAPE_T_ARC:
-        d.SetArcGeometry(m(d.GetStart()), m(d.GetArcMid()), m(d.GetEnd()))
-    elif kind == pcbnew.SHAPE_T_CIRCLE:
-        d.SetCenter(m(d.GetCenter()))
-    elif kind in (pcbnew.SHAPE_T_POLY, pcbnew.SHAPE_T_RECT) and len(d.GetPolyPoints()) > 1:
-        d.SetPolyPoints([m(p) for p in d.GetPolyPoints()])
-    else:
-        d.SetStart(m(d.GetStart()))
-        d.SetEnd(m(d.GetEnd()))
-
-board.Save(out_pcb)
-
-src = open(out_pcb).read()
+def angle(a):
+    """Rigid stand-in for mirroring a footprint: 180 - angle."""
+    return 180.0 - a
 
 
-def mirror_xy(match):
-    nums = match.group(0).split()
-    x = 2 * CX - round(float(nums[1]) * 1e6)
-    return "(xy %.6f %s" % (x / 1e6, nums[2])
+def mirror_at(node, rigid=False):
+    at = kid(node, "at")
+    if not at:
+        return
+    a = float(at[3]) if len(at) > 3 else 0.0
+    at[1] = num(mx(float(at[1])))
+    at[2] = num(float(at[2]))
+    at[3:] = [num(-a if rigid else angle(a))]
 
 
-def mirror_zone(zone):
-    zone = re.sub(r"\(xy -?[\d.]+ -?[\d.]+", mirror_xy, zone)
-    flip = {"F": "B", "B": "F"}
-    return re.sub(r'\(layer "([FB])\.', lambda m: '(layer "%s.' % flip[m.group(1)], zone)
+def mirror_xy(node):
+    """Mirror the direct geometry of a drawing or a zone-outline polygon."""
+    for tag in ("start", "end", "mid"):
+        n = kid(node, tag)
+        if n:
+            n[1] = num(mx(float(n[1])))
+    for p in kids(kid(node, "pts") or [], "xy"):
+        p[1] = num(mx(float(p[1])))
 
 
-parts = re.split(r"(\n\t\(zone.*?\n\t\))", src, flags=re.S)
-src = "".join(mirror_zone(p) if p.startswith("\n\t(zone") else p for p in parts)
+def swap_jack_side(footprint):
+    side = "B" if kid(footprint, "layer")[1].strip('"') == "F.Cu" else "F"
+    kid(footprint, "layer")[1] = '"%s.Cu"' % side
+    for pad in kids(footprint, "pad"):
+        layers = kid(pad, "layers")
+        if layers and layers[1].strip('"') in ("F.Cu", "B.Cu"):
+            layers[1:] = ['"%s.Cu"' % side, '"%s.Mask"' % side, '"%s.Paste"' % side]
 
-open(out_pcb, "w").write(src)
-print("wrote", out_pcb)
+
+def move_jack_model(footprints):
+    """Keep the jack's 3D model on the copy that ends up on F.Cu.
+
+    populate_3d_models.py renders only the F.Cu jack, because that is the one a
+    builder of this half fits.  The side swap moves the footprint copies between
+    the faces, so the model entry has to follow the copy that lands on F.Cu.
+    """
+    jacks = [fp for fp in footprints if fp[1].strip('"') == JACK_FP]
+    top = [fp for fp in jacks if kid(fp, "layer")[1].strip('"') == "F.Cu"]
+    bottom = [fp for fp in jacks if kid(fp, "layer")[1].strip('"') != "F.Cu"]
+    if not top or not bottom:
+        return 0
+    moved = 0
+    for src, dst in zip(bottom, top):
+        if kid(dst, "model") or not kid(src, "model"):
+            continue
+        model = next(m for m in kids(src, "model") if JACK_MODEL in m[1])
+        src[:] = [n for n in src if n is not model]
+        dst.append(model)
+        moved += 1
+    return moved
+
+
+def outline_of(nodes):
+    for node in nodes:
+        if isinstance(node, list) and node and node[0] == "gr_poly" \
+                and kid(node, "layer") and kid(node, "layer")[1].strip('"') == "Edge.Cuts":
+            return [(float(p[1]), float(p[2])) for p in kids(kid(node, "pts"), "xy")]
+    raise ValueError("no Edge.Cuts polygon")
+
+
+def main():
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / SRC_PCB
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / OUT_PCB
+    board = parse(open(src, encoding="utf-8").read())[0]
+
+    nodes, dropped, stats = [], 0, {"fp": 0, "jack": 0, "label": 0, "rigid": 0}
+    for node in board[1:]:                      # board[0] is the "kicad_pcb" head
+        if not isinstance(node, list) or not node:
+            continue
+        tag = node[0]
+        if tag in ("segment", "via"):
+            dropped += 1                        # choc_autoroute.py routes again
+            continue
+        if tag == "footprint":
+            rigid = node[1].strip('"') == MCU_FP
+            mirror_at(node, rigid)
+            stats["fp"] += 1
+            stats["rigid"] += rigid
+            if node[1].strip('"') == JACK_FP:
+                swap_jack_side(node)
+                stats["jack"] += 1
+        elif tag.startswith("gr_"):
+            mirror_xy(node)
+            at = kid(node, "at")
+            if at:
+                at[1] = num(mx(float(at[1])))
+                if len(at) > 3:
+                    at[3] = num(angle(float(at[3])))
+            if tag == "gr_text" and node[1].strip('"') in LABELS:
+                node[1] = '"%s"' % LABELS[node[1].strip('"')]
+                stats["label"] += 1
+        elif tag == "zone":
+            for poly in kids(node, "polygon"):
+                mirror_xy(poly)
+            node[:] = [n for n in node if not (isinstance(n, list) and n and n[0] == "filled_polygon")]
+        nodes.append(node)
+
+    board[:] = board[:1] + nodes
+    jacks_moved = move_jack_model([n for n in nodes if n[0] == "footprint"])
+    moved = relax_cutouts(nodes, outline_of(nodes))
+
+    open(out, "w", encoding="utf-8").write(dump(board) + "\n")
+    print("wrote %s: footprints %d (angle kept %d, jack sides swapped %d, jack models "
+          "moved %d), labels rewritten %d, routes dropped %d, mounting holes nudged %s"
+          % (out, stats["fp"], stats["rigid"], stats["jack"], jacks_moved,
+             stats["label"], dropped, moved))
+
+
+if __name__ == "__main__":
+    main()

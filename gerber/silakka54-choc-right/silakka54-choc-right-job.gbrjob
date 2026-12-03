@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8-1.fc43"
     },
-    "CreationDate": "2026-12-02T21:02:39-07:00"
+    "CreationDate": "2026-12-03T01:23:40-07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -116,51 +116,6 @@
     {
       "Path": "silakka54-choc-right-B_Fab.gbr",
       "FileFunction": "AssemblyDrawing,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "silakka54-choc-right-User_1.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "silakka54-choc-right-User_2.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "silakka54-choc-right-User_3.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "silakka54-choc-right-User_4.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "silakka54-choc-right-User_5.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "silakka54-choc-right-User_6.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "silakka54-choc-right-User_7.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "silakka54-choc-right-User_8.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "silakka54-choc-right-User_9.gbr",
-      "FileFunction": "Other,User",
       "FilePolarity": "Positive"
     }
   ],

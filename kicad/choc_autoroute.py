@@ -82,7 +82,11 @@ def import_ses(board_path: Path, ses_path: Path) -> None:
     board = pcbnew.LoadBoard(str(board_path))
     if not pcbnew.ImportSpecctraSES(board, str(ses_path)):
         sys.exit("ImportSpecctraSES failed")
-    removed = 0
+    # KiCad writes no (setup ...) block into the DSN, so Freerouting applies its own
+    # 0.15 mm minimum width to the short fanout stubs it leaves at vias. Bring every
+    # track up to the width the board itself is set to.
+    default_width = board.GetDesignSettings().GetCurrentTrackWidth()
+    removed = widened = 0
     for track in list(board.GetTracks()):
         if track.GetClass() != "PCB_TRACK":
             continue
@@ -90,10 +94,15 @@ def import_ses(board_path: Path, ses_path: Path) -> None:
         if abs(a.x - b.x) < 1000 and abs(a.y - b.y) < 1000:   # < 1 um stub from the SES import
             board.Remove(track)
             removed += 1
+        elif track.GetWidth() < default_width:
+            track.SetWidth(default_width)
+            widened += 1
     board.Save(str(board_path))
     text = board_path.read_text()
-    print("imported SES: segments %d, vias %d, stub tracks removed %d"
-          % (text.count("(segment "), text.count("(via "), removed))
+    # KiCad writes (segment and (via on their own line, so match the token, not "(segment ".
+    print("imported SES: segments %d, vias %d, stub tracks removed %d, tracks widened %d"
+          % (len(re.findall(r"\(segment\b", text)), len(re.findall(r"\(via\b", text)),
+             removed, widened))
 
 
 def main() -> None:
