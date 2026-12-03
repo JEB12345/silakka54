@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Add the B.Cu GND pour to the routed silakka54-choc board.
+"""Add a GND pour to the routed silakka54-choc board.
 
 The pour outline is the board outline: KiCad's fill already honours
 min_copper_edge_clearance and the netclass clearance, so no manual inset.
-Run after choc_autoroute.py, then refill and check headlessly:
+Run after choc_autoroute.py, once per layer, then choc_stitch.py to join the two
+pours, then refill and check headlessly:
 
-    python3 choc_pour.py
+    python3 choc_pour.py --layer B.Cu
+    python3 choc_pour.py --layer F.Cu
     kicad-cli pcb drc --refill-zones --save-board --severity-all \\
         --format json -o /tmp/pour-drc.json silakka54-choc.kicad_pcb
 """
@@ -27,11 +29,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--board", type=Path, default=HERE / "silakka54-choc.kicad_pcb")
     ap.add_argument("--net", default="GND")
+    ap.add_argument("--layer", default="B.Cu", choices=("F.Cu", "B.Cu"))
     args = ap.parse_args()
     board = pcbnew.LoadBoard(str(args.board))
 
-    if board.Zones():
-        sys.exit("board already has %d zone(s); refusing to add another" % len(board.Zones()))
+    layer_id = getattr(pcbnew, "F_Cu" if args.layer == "F.Cu" else "B_Cu")
+    for z in board.Zones():
+        if z.GetLayer() == layer_id:
+            sys.exit("board already has a %s zone (%s); refusing to add another"
+                     % (args.layer, z.GetNetname() or "unnamed"))
 
     edge = [it for it in board.GetDrawings()
             if it.GetClass() == "PCB_SHAPE" and it.GetLayer() == pcbnew.Edge_Cuts]
@@ -46,7 +52,7 @@ def main() -> None:
         sys.exit("net %s not on the board" % args.net)
 
     zone = pcbnew.ZONE(board)
-    zone.SetLayer(pcbnew.B_Cu)
+    zone.SetLayer(layer_id)
     zone.SetZoneName(args.net)
     zone.SetMinThickness(MIN_THICKNESS)
     zone.SetLocalClearance(CLEARANCE)
@@ -70,8 +76,8 @@ def main() -> None:
     zone.SetNetCode(net.GetNetCode())
 
     board.Save(str(args.board))
-    print("GND pour added on B.Cu: outline %d points, netcode %d, %s"
-          % (chain.PointCount(), zone.GetNetCode(), zone.GetPadConnection()))
+    print("%s pour added on %s: outline %d points, netcode %d, %s"
+          % (args.net, args.layer, chain.PointCount(), zone.GetNetCode(), zone.GetPadConnection()))
 
 
 if __name__ == "__main__":
