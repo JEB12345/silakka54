@@ -1364,24 +1364,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -2010,24 +2010,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -2373,24 +2373,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -2736,24 +2736,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -3181,24 +3181,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -3827,24 +3827,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -5121,24 +5121,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -5496,24 +5496,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -5859,24 +5859,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -6222,24 +6222,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -8057,24 +8057,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -8420,24 +8420,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -8877,24 +8877,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -9240,24 +9240,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -9603,24 +9603,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -9966,24 +9966,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -10329,24 +10329,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -11654,7 +11654,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3dmodels/RP2040_Zero.step"
 			(offset
-				(xyz 0 0.6 0)
+				(xyz 0 0.6 2)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -12005,24 +12005,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -13016,24 +13016,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -13945,24 +13945,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -14308,24 +14308,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -14671,24 +14671,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -16166,24 +16166,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -16529,24 +16529,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -16892,24 +16892,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -17538,24 +17538,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -19033,24 +19033,24 @@
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh-Choc-Socket-CPG135001S30.step"
 			(offset
-				(xyz -0.2 -0.1 -0.1)
+				(xyz 0 0 -2.84)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz 90 0 180)
 			)
 		)
 		(model "${KIPRJMOD}/3dmodels/Kailh_PG1353.step"
 			(offset
-				(xyz 0 0 4.3)
+				(xyz 0 0 2.52)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 0 180)
+				(xyz -90 0 90)
 			)
 		)
 		(embedded_fonts no)
@@ -19521,17 +19521,6 @@
 			(uuid "e92dd72a-3158-46bf-a697-cbf76a775b8c")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/ShouHan_PJ-320D.step"
-			(offset
-				(xyz -6.98 0 2.55)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(gr_poly
 		(pts
