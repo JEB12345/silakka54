@@ -3163,7 +3163,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 66.04 116.84 0)
 			(effects
 				(font
@@ -3319,7 +3319,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 116.84 116.84 0)
 			(effects
 				(font
@@ -3563,7 +3563,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 106.68 66.04 0)
 			(effects
 				(font
@@ -3631,7 +3631,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 106.68 167.64 0)
 			(effects
 				(font
@@ -3699,7 +3699,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 106.68 91.44 0)
 			(effects
 				(font
@@ -3855,7 +3855,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 96.52 66.04 0)
 			(effects
 				(font
@@ -3923,7 +3923,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 66.04 66.04 0)
 			(effects
 				(font
@@ -3991,7 +3991,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 116.84 142.24 0)
 			(effects
 				(font
@@ -4235,7 +4235,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 106.68 142.24 0)
 			(effects
 				(font
@@ -4479,7 +4479,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 66.04 91.44 0)
 			(effects
 				(font
@@ -4766,7 +4766,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 76.2 142.24 0)
 			(effects
 				(font
@@ -4834,7 +4834,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 76.2 116.84 0)
 			(effects
 				(font
@@ -4990,7 +4990,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 86.36 91.44 0)
 			(effects
 				(font
@@ -5058,7 +5058,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 86.36 66.04 0)
 			(effects
 				(font
@@ -5214,7 +5214,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 106.68 116.84 0)
 			(effects
 				(font
@@ -5370,7 +5370,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 96.52 167.64 0)
 			(effects
 				(font
@@ -5514,7 +5514,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 86.36 116.84 0)
 			(effects
 				(font
@@ -5582,7 +5582,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 96.52 142.24 0)
 			(effects
 				(font
@@ -5826,7 +5826,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 96.52 91.44 0)
 			(effects
 				(font
@@ -5982,7 +5982,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 116.84 66.04 0)
 			(effects
 				(font
@@ -6226,7 +6226,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 76.2 91.44 0)
 			(effects
 				(font
@@ -6558,7 +6558,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 116.84 167.64 0)
 			(effects
 				(font
@@ -6714,7 +6714,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 96.52 116.84 0)
 			(effects
 				(font
@@ -6858,7 +6858,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 66.04 142.24 0)
 			(effects
 				(font
@@ -7014,7 +7014,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 76.2 66.04 0)
 			(effects
 				(font
@@ -7082,7 +7082,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 86.36 142.24 0)
 			(effects
 				(font
@@ -7150,7 +7150,7 @@
 				)
 			)
 		)
-		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+		(property "Footprint" "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 			(at 116.84 91.44 0)
 			(effects
 				(font

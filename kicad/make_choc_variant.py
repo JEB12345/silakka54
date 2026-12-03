@@ -8,7 +8,7 @@ What changes:
   * key cluster, diodes, MCU, TRS jack and M2 holes scaled to Choc pitch
   * board outline scaled with the cluster
   * every kbd:CherryMX_MidHeight_Hotswap becomes
-    silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid (Choc v1 and v2 on one
+    silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide (Choc v1 and v2 on one
     footprint, hot-swap sockets, pads on B.Cu)
   * net names, net codes, switch/diode pairing and schematic links unchanged,
     so firmware/keyboard.json needs no edit
@@ -29,7 +29,7 @@ SRC_SCH = "silakka54.kicad_sch"
 SRC_PRO = "silakka54.kicad_pro"
 OUT_BASE = "silakka54-choc"
 CHOC_LIB = "silakka54_choc"
-CHOC_FP = "SW_Kailh_Choc_V1V2_HotSwap_Hybrid"
+CHOC_FP = "SW_Kailh_Choc_V1V2_HotSwap_DualSide"
 CHOC_MOD = "silakka54_choc.pretty/%s.kicad_mod" % CHOC_FP
 MX_FP = "kbd:CherryMX_MidHeight_Hotswap"
 MX_FOOTPRINT_FIELD = MX_FP

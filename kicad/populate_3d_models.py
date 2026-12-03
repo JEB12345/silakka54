@@ -56,9 +56,9 @@ OLD_DIODE = '${SCOTTOKEEBS}/3dmodels/ScottoKeebs_Components.3dshapes/Diode_DO-35
 OLD_MCU = '${SCOTTOKEEBS_KICAD}/3dmodels/ScottoKeebs_MCU.3dshapes/RP2040_Zero.step'
 OLD_JACK = '${KICAD8_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_3.5mm_PJ320D_Horizontal.wrl'
 
-SWITCH_FP = '(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_Hybrid"'
+SWITCH_FP = '(footprint "silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide"'
 JACK_FP = '(footprint "Connector_Audio:Jack_3.5mm_PJ320D_Horizontal"'
-DEFAULT_BOARDS = ('silakka54-choc.kicad_pcb', 'silakka54-choc-right.kicad_pcb')
+DEFAULT_BOARDS = ('silakka54-choc.kicad_pcb',)
 
 
 def model_block(path, off, rot, ind='\t\t'):
