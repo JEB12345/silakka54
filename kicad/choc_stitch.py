@@ -11,6 +11,10 @@ every other net's copper (the fill honours the netclass clearance) and of the
 board edge (the fill honours min_copper_edge_clearance).  Holes are excluded
 separately because a drill hole goes through both layers.
 
+The fills are read as stored in the file, so refill and save first: vias placed
+against stale or missing fills land where the pour is not, and KiCad then reports
+them as dangling.
+
 Run after choc_pour.py, then refill and check headlessly:
 
     python3 choc_stitch.py --board silakka54-choc.kicad_pcb
@@ -59,6 +63,10 @@ def main() -> None:
             fills[board.GetLayerName(zone.GetLayer())] = zone.GetFilledPolysList(zone.GetLayer())
     if "F.Cu" not in fills or "B.Cu" not in fills:
         sys.exit("net %s needs a GND pour on F.Cu and B.Cu first (choc_pour.py)" % args.net)
+    empty = [layer for layer in ("F.Cu", "B.Cu") if fills[layer].Area() <= 0]
+    if empty:
+        sys.exit("%s pour carries no stored fill: refill and save first "
+                 "(kicad-cli pcb drc --refill-zones --save-board %s)" % ("/".join(empty), args.board))
 
     net = board.FindNet(args.net)
     if net is None:

@@ -33,9 +33,11 @@ planar outline in (model x, model z); the footprint holes sit at (0, 5.9) and
           the board so the module clears the case
 
 Run from the kicad/ directory:  python3 populate_3d_models.py
-Run it before make_choc_right_half.py, which carries the models to the mirrored
-board.  Pass board files to override the default list.  Re-running only rewrites
-the offsets, so it is safe on an already populated board.
+Run it after make_choc_variant.py and patch_dualside.py: those rebuild footprints
+from the libraries, which puts the unusable library model paths back.  It has to
+run before kicad-cli exports anything in 3D.  Pass board files to override the
+default list.  Re-running only rewrites the model paths and offsets, so it is safe
+on an already populated board.
 """
 import os
 import re

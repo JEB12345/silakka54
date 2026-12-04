@@ -25,8 +25,8 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "D23","Diode","Diode_DO-35",118.983218,-102.340626,180.000000,top
 "D24","Diode","Diode_DO-35",138.131250,-104.465625,180.000000,top
 "D25","Diode","Diode_DO-35",102.902512,-119.340626,180.000000,top
-"D26","Diode","Diode_DO-35",120.791111,-122.264771,165.000000,top
-"D27","Diode","Diode_DO-35",132.767864,-112.416629,-120.000000,top
+"D26","Diode","Diode_DO-35",120.791111,-122.464771,165.000000,top
+"D27","Diode","Diode_DO-35",132.967864,-112.416629,-120.000000,top
 "J1","AudioJack4","Jack_3.5mm_PJ320D_Horizontal",149.970221,-99.276628,-120.000000,top
 "S1","Keyswitch","SW_Kailh_Choc_V1V2_HotSwap_DualSide",43.383219,-44.965625,0.000000,top
 "S2","Keyswitch","SW_Kailh_Choc_V1V2_HotSwap_DualSide",61.383219,-44.965625,0.000000,top

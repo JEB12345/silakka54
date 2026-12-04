@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Turn the Choc board into a single board that can be built on either side.
 
-The board is edited as s-expressions with the helpers from make_choc_variant.py:
-pcbnew is not involved, so no board has to be open in KiCad.
+Footprints, pads and holes are edited as s-expressions with the helpers from
+make_choc_variant.py.  The one place distances are measured is relax_diodes
+below, and it measures them through pcbnew on a scratch copy: KiCad places a
+rotated footprint's SMD pads at rotated positions but keeps the pad rectangles
+axis-aligned, which the s-expression model above does not reproduce.
 
   1. Every Choc switch footprint becomes silakka54_choc:SW_Kailh_Choc_V1V2_HotSwap_DualSide:
      socket clip holes on both sides of the board (the old footprint had them on one
@@ -15,7 +18,10 @@ pcbnew is not involved, so no board has to be open in KiCad.
      holes change what a legal route looks like, so choc_autoroute.py re-routes after it.
 
 Order in the pipeline: make_choc_variant.py (board from the MX design) ->
-patch_dualside.py -> choc_autoroute.py -> choc_pour.py -> choc_stitch.py -> DRC.
+patch_dualside.py -> choc_autoroute.py -> choc_pour.py (F.Cu and B.Cu) ->
+kicad-cli pcb drc --refill-zones --save-board -> choc_stitch.py ->
+populate_3d_models.py (make_choc_variant copies the MX library model paths, so the
+vendored models have to be re-attached before anything is exported) -> exports.
 
     python3 patch_dualside.py --wipe-routes   # patch the board in place
     python3 patch_dualside.py --check         # report clearances, write nothing
@@ -43,6 +49,7 @@ NEW_FP_FILE = HERE / "silakka54_choc.pretty" / "SW_Kailh_Choc_V1V2_HotSwap_DualS
 BOARD = HERE / "silakka54-choc.kicad_pcb"
 
 M2_HOLE_LIB = "own:M2_hole"
+DIODE_LIB = "ScottoKeebs_Components:Diode_DO-35"
 M2_PAD_NAME = "1"
 M2_DRILL = 2.2           # M2 clearance hole
 M2_PAD = 2.2             # equals the drill: a bare hole, as the outline circle was
@@ -52,6 +59,7 @@ M2_PAD = 2.2             # equals the drill: a bare hole, as the outline circle 
 # The board footprint is placed with no rotation, so footprint coordinates add straight
 # onto the board coordinates.
 CLEAR_TARGET = 0.2       # KiCad netclass clearance: copper to hole wall
+EDGE_TARGET = 0.5        # KiCad min_copper_edge_clearance
 
 BOARDS = (BOARD,)
 
@@ -103,7 +111,12 @@ def swap_to_dual_side(fp, template):
             new.append(copy.deepcopy(node))
     for node in template[1:]:                # pads, holes, artwork, 3D models of the library part
         if isinstance(node, list) and node[0] not in ("layer", "property", "uuid", "at"):
-            new.append(copy.deepcopy(node))
+            copy_of = copy.deepcopy(node)
+            if copy_of[0] == "pad":          # fresh pad ids: the library's would repeat in every swap
+                pad_uuid = kid(copy_of, "uuid")
+                if pad_uuid is not None:
+                    pad_uuid[1] = '"%s"' % uuid.uuid4()
+            new.append(copy_of)
 
     # Nets of the pads that already exist in the board footprint.
     nets = {}
@@ -210,6 +223,102 @@ def relax_m2_holes(tree, need=0.3, steps=8):
     return moved
 
 
+def relax_diodes(tree, board_path, need=CLEAR_TARGET + 0.05, edge=EDGE_TARGET):
+    """Slide diodes off the copper the mirrored socket pads now cover.
+
+    Switches sit on the key grid, the MCU sits where the case wants it and the M2 holes
+    have just been nudged, so a diode is the only part on this board with a free position.
+    Each one takes the shortest shift that clears every conflict at once.
+
+    The distances are measured by pcbnew on a scratch copy of the patched tree: KiCad
+    renders a rotated footprint's pads in a way the s-expression model above does not
+    reproduce, so the model writes the moves while KiCad decides them.
+    """
+    import pcbnew
+    board_path = Path(board_path)
+    scratch = board_path.parent / (board_path.stem + ".measure.kicad_pcb")
+    scratch.write_text(dump(tree) + "\n")
+    board = pcbnew.LoadBoard(str(scratch))
+    scratch.unlink()
+    outline = pcbnew.SHAPE_POLY_SET()
+    board.GetBoardPolygonOutlines(outline, True)
+    inner = pcbnew.SHAPE_POLY_SET(outline)
+    inner.Inflate(-int(edge * 1e6), 0, 2500)
+    band = pcbnew.SHAPE_POLY_SET(outline)
+    band.BooleanSubtract(inner)                 # the ring every pad must stay out of
+    CU = (pcbnew.F_Cu, pcbnew.B_Cu)
+    need_nm = int(need * 1e6)
+    step, reach = 100_000, 30          # 0.1 mm steps, out to 3 mm
+    shifts = sorted(((i * step, j * step) for i in range(-reach, reach + 1)
+                     for j in range(-reach, reach + 1) if 0 < math.hypot(i, j) <= reach),
+                    key=lambda s: (s[0] ** 2 + s[1] ** 2, s[0], s[1]))
+    moved, stuck = 0, []
+    want = DIODE_LIB.split(":")[-1]
+    window = reach * step + need_nm
+    for fp in [f for f in board.GetFootprints() if str(f.GetFPID().GetLibItemName()) == want]:
+        ref = str(fp.GetReference())
+        mine = [(p.GetEffectivePolygon(L), p.GetNetname(), L)
+                for p in fp.Pads() for L in CU if p.IsOnLayer(L)]
+        if not mine:
+            continue
+        x0 = min(s.BBox().GetX() for s, _, _ in mine) - window
+        x1 = max(s.BBox().GetRight() for s, _, _ in mine) + window
+        y0 = min(s.BBox().GetY() for s, _, _ in mine) - window
+        y1 = max(s.BBox().GetBottom() for s, _, _ in mine) + window
+        foreign = []
+        for other in board.GetFootprints():
+            if str(other.GetReference()) == ref:
+                continue
+            for pad in other.Pads():
+                for L in CU:
+                    if not pad.IsOnLayer(L):
+                        continue
+                    bb = pad.GetEffectiveShape(L).BBox()
+                    if bb.GetX() > x1 or bb.GetRight() < x0 or bb.GetY() > y1 or bb.GetBottom() < y0:
+                        continue
+                    foreign.append((pad.GetEffectivePolygon(L), pad.GetNetname(), L))
+
+        def fits(shift):
+            dx, dy = shift
+            for shape, net, L in mine:
+                here = pcbnew.SHAPE_POLY_SET(shape)
+                here.Move(pcbnew.VECTOR2I(dx, dy))
+                if band.Collide(here):
+                    return False
+                for o, onet, OL in foreign:
+                    if OL != L or (net and onet and net == onet):
+                        continue
+                    if here.Collide(o, need_nm):
+                        return False
+            return True
+
+        if fits((0, 0)):
+            continue
+        for dx, dy in shifts:
+            if not fits((dx, dy)):
+                continue
+            fp.Move(pcbnew.VECTOR2I(dx, dy))     # keep the next diode's measurements current
+            for node in tree:
+                if not (isinstance(node, list) and node[0] == "footprint"):
+                    continue
+                if reference(node) != ref:
+                    continue
+                at = kid(node, "at")
+                at[1], at[2] = num(float(at[1]) + dx / 1e6), num(float(at[2]) + dy / 1e6)
+            moved += 1
+            break
+        else:
+            stuck.append("%s (%.2f,%.2f)" % (ref, fp.GetX() / 1e6, fp.GetY() / 1e6))
+    return moved, stuck
+
+
+def reference(fp):
+    for node in fp:
+        if isinstance(node, list) and node[0] == "property" and node[1] == '"Reference"':
+            return node[2].strip('"')
+    return None
+
+
 def wipe_routes(tree):
     """Drop every track and via: the mirrored pads and holes change what a legal route looks like."""
     keep = [n for n in tree if not (isinstance(n, list) and n and n[0] in ("segment", "via"))]
@@ -286,7 +395,10 @@ def shape_poly(fp, pad):
 def to_board(fp, pts):
     at = kid(fp, "at")
     X, Y = float(at[1]), float(at[2])
-    R = math.radians(float(at[3]) if len(at) > 3 else 0.0)
+    # KiCad writes a footprint rotation as a clockwise angle; in these coordinates that is
+    # the negative of the number in the file.  Rotated sockets land on the other side of
+    # their own clip holes without this.
+    R = -math.radians(float(at[3] if len(at) > 3 else 0.0))
     out = []
     for x, y in pts:
         out.append((X + x * math.cos(R) - y * math.sin(R), Y + x * math.sin(R) + y * math.cos(R)))
@@ -413,13 +525,20 @@ def boundary_dist(a, b):
     return best
 
 
+def _sides(what):
+    """Copper faces a copper_shapes label covers: F, B or both."""
+    lay = what.split()[-1]
+    return {"F", "B"} if lay in ("*.Cu", "F&B.Cu") else {lay[0]}
+
+
 def check(tree, clear=CLEAR_TARGET):
     """Clearance problems in the patched netlist.
 
-    Copper on its own hole (a track feeding a pad) and anything sharing a net are
-    skipped: only copper that belongs to another net, or to an unnetted hole, is
-    measured.  That is the interesting case for the mirrored socket holes, which sit
-    where the old board had nothing.
+    Copper on its own hole (a track feeding a pad), the pads inside one footprint and
+    anything sharing a net are skipped: only copper belonging to another net, or to an
+    unnetted hole, is measured.  That is the interesting case for the mirrored socket
+    pads and holes, which sit where the old board had nothing.  Tracks are left to the
+    autorouter and the KiCad DRC.
     """
     holes = drilled_holes(tree)
     copper = copper_shapes(tree)
@@ -436,6 +555,21 @@ def check(tree, clear=CLEAR_TARGET):
             d = boundary_dist(poly, edge)
             if d < 0.2:
                 problems.append(("copper-edge", what, "Edge.Cuts", d))
+    pads = [(poly, what, key, net, min(p[0] for p in poly), min(p[1] for p in poly),
+             max(p[0] for p in poly), max(p[1] for p in poly))
+            for poly, what, key, net in copper if what != "track"]
+    for i in range(len(pads)):
+        pa, wa, ka, na, ax0, ay0, ax1, ay1 = pads[i]
+        for pb, wb, kb, nb, bx0, by0, bx1, by1 in pads[i + 1:]:
+            if ka is not None and kb is not None and ka[0] == kb[0]:
+                continue
+            if not (_sides(wa) & _sides(wb)) or (na and nb and na == nb):
+                continue
+            if max(bx0 - ax1, ax0 - bx1, by0 - ay1, ay0 - by1) > clear:
+                continue
+            d = poly_dist(pa, pb)
+            if d < clear:
+                problems.append(("copper-copper", wa, wb, d))
     for cx, cy, hr, src, _, _ in holes:
         if edge:
             d = boundary_dist(circle_poly(cx, cy, hr), edge)
@@ -484,10 +618,14 @@ def main():
     holes_m2 = m2_holes_to_pads(tree, args.drill, args.pad)
     nudged = relax_m2_holes(tree) if holes_m2 else 0
     wiped = wipe_routes(tree) if args.wipe_routes else 0
+    diodes, stuck_diodes = relax_diodes(tree, board)
 
     holes, copper, problems = check(tree)
     print("switch footprints swapped: %d   mirrored contact pads: %d" % (swapped, mirrored))
     print("M2 holes converted to drilled NPTH pads: %d   nudged clear of copper: %d" % (holes_m2, nudged))
+    print("diodes slid off the mirrored socket pads: %d" % diodes)
+    if stuck_diodes:
+        print("diodes with no legal place within 3 mm: %s" % ", ".join(stuck_diodes))
     if args.wipe_routes:
         print("existing tracks and vias removed for a fresh route: %d" % wiped)
     print("drilled holes: %d   copper shapes checked: %d" % (len(holes), len(copper)))

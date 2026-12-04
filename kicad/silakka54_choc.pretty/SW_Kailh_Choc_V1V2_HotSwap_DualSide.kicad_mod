@@ -345,15 +345,19 @@
 		(roundrect_rratio 0.2)
 		(uuid "703c38f1-e2e8-4fb8-9a2d-eebc979d879a")
 	)
+	; Pad 2 sits 0.5 mm inboard of the position the socket's own footprint gives it (8.7).
+	; Outboard there, the copy nearest the controller ends 0.245 mm inside the RP2040 Zero's
+	; spare castellated pad column, which KiCad reports as a short; 0.5 mm inboard clears
+	; that column by 0.26 mm at the same 2.6 x 2.6 pad size.
 	(pad "2" smd roundrect
-		(at -8.7 3.8)
+		(at -8.2 3.8)
 		(size 2.6 2.6)
 		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.2)
 		(uuid "9f7fe8ac-7b53-4d73-8699-32f7b5c2d86a")
 	)
 	(pad "2" smd roundrect
-		(at 8.7 3.8)
+		(at 8.2 3.8)
 		(size 2.6 2.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.2)
