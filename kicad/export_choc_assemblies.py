@@ -35,6 +35,14 @@ component is turned away from have to land on the mountings of the other build (
 flip_line()), which for the DualSide sockets and the RP2040 Zero means its own pads, for the diode
 its own plated-through holes, and for the jack the matching pads of its twin footprint.
 
+A footprint's pads sit in the footprint's own frame and KiCad turns them by its `at` angle the other
+way round from the plain rotation matrix, because the board's y axis points down: local (1, 0) lands at
+(cos rot, -sin rot).  to_board() is the only place that turns them.  Getting that backwards passes every
+pad-to-pad check - pads compared with pads in the same wrong frame - while mirroring the flip line of
+every footprint that is not at 0 or 180 degrees, so check_pad_sense() settles it against the board
+itself, where a diode's legs stick through its holes, and verify() requires every instance of a
+component to sit the same way on its own footprint in both files.
+
 Exporting a mirrored copy of the board instead, which is what KiCad's own mirror does, moves every
 copper copy half a keyboard across the outline and puts each model half a turn away from its own
 pads: a mirrored board places a bottom-side model through Rx(180) - mirrored in y and z - while the
@@ -75,6 +83,20 @@ TWIN_FACE = ("Jack_3.5mm_PJ320D_Horizontal",)                      # local x axi
 
 def unquote(s):
     return s.strip('"')
+
+
+def to_board(rot, dx, dy):
+    """Footprint-local coordinates in board coordinates.  KiCad turns a footprint by its `at` angle
+    counterclockwise on screen, and the board's y axis points down, so in board coordinates a local
+    (1, 0) lands at (cos rot, -sin rot): the plain rotation matrix, with the sine terms swapped."""
+    c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    return (dx * c + dy * s, -dx * s + dy * c)
+
+
+def to_local(rot, dx, dy):
+    """Board coordinates relative to a footprint's origin, in that footprint's own frame."""
+    c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    return (dx * c - dy * s, dx * s + dy * c)
 
 
 def unit(v):
@@ -132,13 +154,12 @@ def board_parts(board_path):
         at = kid(fp, "at")
         x, y, rot = float(at[1]), float(at[2]), float(at[3]) if len(at) > 3 else 0.0
         ref = next((unquote(p[2]) for p in kids(fp, "property") if unquote(p[1]) == "Reference"), "")
-        c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
         pads = []
         for p in kids(fp, "pad"):
             pa = kid(p, "at")
             dx, dy = float(pa[1]), float(pa[2])
-            pads.append(dict(name=unquote(p[1]), kind=p[2], dx=dx, dy=dy,
-                             x=x + dx * c - dy * s, y=y + dx * s + dy * c,
+            bx, by = to_board(rot, dx, dy)
+            pads.append(dict(name=unquote(p[1]), kind=p[2], dx=dx, dy=dy, x=x + bx, y=y + by,
                              layers=[unquote(v) for v in kid(p, "layers")[1:]]))
         out[ref or str(fp[1])] = dict(lib=lib, layer=unquote(kid(fp, "layer")[1]), x=x, y=y,
                                       rot=rot, pads=pads)
@@ -155,12 +176,11 @@ def twin_of(part, parts):
 
 def local_axis(part):
     """Direction of the footprint axis the two mountings mirror across, in board coordinates.  A
-    footprint's local frame turns with its rotation, and KiCad stores that rotation as a board-plane
-    rotation, so a local axis lands as R(rot) applied to the local vector."""
-    rot = math.radians(part["rot"])
+    footprint's local frame turns with its rotation, so a local axis lands as to_board() of the local
+    vector: the socket's and the RP2040 Zero's about their local y, the diode's leads and the jack's
+    barrel about their local x."""
     local = (0.0, 1.0) if part["lib"] in MIRROR_X else (1.0, 0.0)
-    c, s = math.cos(rot), math.sin(rot)
-    return unit([local[0] * c - local[1] * s, local[0] * s + local[1] * c])
+    return unit(to_board(part["rot"], *local))
 
 
 def on_face(pad, face):
@@ -263,6 +283,49 @@ def check_lines(parts):
             continue
         worst[part["lib"]] = max(worst.get(part["lib"], 0.0), flip_line(part, parts)[2])
     return worst
+
+
+def clusters(points, tol=0.4):
+    """Points grouped by where they sit in the board plane, as a centre per group."""
+    out = []
+    for p in points:
+        for c in out:
+            if abs(c[0][0] - p[0]) < tol and abs(c[0][1] - p[1]) < tol:
+                c.append(p)
+                break
+        else:
+            out.append([p])
+    return [[sum(q[i] for q in c) / len(c) for i in range(2)] for c in out]
+
+
+def check_pad_sense(parts, ents, bottom):
+    """Whether to_board() has the rotation sense KiCad uses.  The vendored diodes decide it: their
+    legs stick through the board at their pad centres.  Both senses agree for footprints at 0 or 180
+    degrees and disagree for the rest, so the wrong one leaves a diode's legs far from its holes, and
+    every flip line built from those pads mirrored in the board's y - which turns a component about
+    the wrong line without ever disturbing the pad-to-pad checks, because those compare pads with
+    pads in the same wrong frame."""
+    occ = {lk["name"]: pts for lk, _m, pts in occurrences(ents) if lk["name"] in parts}
+    far = {}
+    for sense in (1, -1):
+        far[sense] = []
+        for ref, part in parts.items():
+            if part["lib"] not in LEAD_LINE or ref not in occ:
+                continue
+            legs = clusters([p for p in occ[ref] if p[2] < bottom])
+            if len(legs) != 2:
+                continue
+            pads = [[part["x"] + bx, -(part["y"] + by)]
+                    for bx, by in (to_board(sense * part["rot"], p["dx"], p["dy"])
+                                   for p in part["pads"] if p["name"])]
+            if any(min(math.hypot(c[0] - q[0], c[1] - q[1]) for q in pads) > 0.5 for c in legs):
+                far[sense].append(ref)
+    if far[1]:
+        n = sum(1 for p in parts.values() if p["lib"] in LEAD_LINE)
+        raise SystemExit("%d of the %d diodes have legs that miss their footprint holes with the "
+                         "rotation sense in to_board(): %s.  The opposite sense leaves %d out.  Fix "
+                         "to_board() rather than the board."
+                         % (len(far[1]), n, ", ".join(sorted(far[1])), len(far[-1])))
 
 
 def step_line(line, zmid):
@@ -449,48 +512,78 @@ def pose_matches(want, got, tol=1e-4):
     return same(want[0], got[0], tol) and all(same(want[1][i], got[1][i], tol) for i in range(3))
 
 
+def footprint_pose(part, frame):
+    """A component's pose in the frame of the footprint it is mounted on: the STEP frame negates the
+    board's y, then the footprint's own rotation is undone.  Identical components on identical
+    footprints have the same pose here whatever rotation those footprints carry on the board."""
+    loc, cols = frame
+
+    def turn(v, at_origin):
+        x, y = v[0], -v[1]
+        if at_origin:
+            x, y = x - part["x"], y - part["y"]
+        lx, ly = to_local(part["rot"], x, y)
+        return [lx, ly, v[2]]
+
+    return turn(loc, True), [turn(c, False) for c in cols]
+
+
 def verify(right_path, left_path, parts, zmid):
     """Every component in the right-hand file must be the rotated copy of the same component in the
-    left-hand one, the board must not have moved, and turning a component twice must undo the flip."""
+    left-hand one, the board must not have moved, turning a component twice must undo the flip, and
+    every instance of a component type must sit the same way on its own footprint in both files."""
     boards, comps = {}, {}
     for tag, path in (("left", left_path), ("right", right_path)):
         _text, ents = load_step(path)
         for lk, mat, pts in occurrences(ents):
             if lk["name"] in parts and parts[lk["name"]]["lib"] in MIRROR_X + LEAD_LINE + TWIN_FACE:
-                comps.setdefault(tag, []).append((lk["name"], lk["to"], mat, pts))
+                comps.setdefault(tag, []).append((lk["name"], lk["child"], lk["to"], mat, pts))
             else:
-                boards.setdefault(tag, []).append((lk["name"], lk["to"], mat, pts))
+                boards.setdefault(tag, []).append((lk["name"], lk["child"], lk["to"], mat, pts))
     if len(comps.get("left", [])) != len(comps.get("right", [])):
         raise SystemExit("%s has %d component occurrences, %s has %d"
                          % (right_path, len(comps["right"]), left_path, len(comps["left"])))
-    if sorted(n for n, _t, _m, _p in comps["left"]) != sorted(n for n, _t, _m, _p in comps["right"]):
+    if sorted(n for n, _c, _t, _m, _p in comps["left"]) != sorted(n for n, _c, _t, _m, _p in comps["right"]):
         raise SystemExit("%s and %s hold different components" % (left_path, right_path))
     if len(boards["left"]) != len(boards["right"]):
         raise SystemExit("the board solid count changed between %s and %s" % (left_path, right_path))
 
-    left_by_id = {to: mat for _n, to, mat, _p in comps["left"]}
-    for name, _to, mat, _pts in boards["left"]:
-        got = next((m for n, _t, m, _p in boards["right"] if n == name), None)
+    left_by_id = {to: mat for _n, _c, to, mat, _p in comps["left"]}
+    for name, _c, _to, mat, _pts in boards["left"]:
+        got = next((m for n, _c, _t, m, _p in boards["right"] if n == name), None)
         if got is None:
             raise SystemExit("%s lost the occurrence %s that %s has" % (right_path, name, left_path))
         if not pose_matches(mat, got):
             raise SystemExit("%s moved %s: %s at %s, %s at %s"
                              % (right_path, name, left_path, mat[0], right_path, got[0]))
 
-    for name, to, mat, _pts in comps["right"]:
+    for name, _c, to, mat, _pts in comps["right"]:
         rot = rot_about_line(*step_line(flip_line(parts[name], parts), zmid))
         want = compose(rot, left_by_id[to])
         if not pose_matches(want, mat):
             raise SystemExit("%s in %s is not the rotated copy of it in %s" % (name, right_path, left_path))
         if not pose_matches(compose(rot, mat), left_by_id[to]):
             raise SystemExit("turning %s twice does not return its pose in %s" % (name, left_path))
+
+    for tag in ("left", "right"):
+        seen = {}
+        for name, child, _to, mat, _pts in comps[tag]:
+            part = parts[name]
+            pose = footprint_pose(part, mat)
+            first = seen.setdefault((part["lib"], child), (name, pose))
+            if not pose_matches(first[1], pose, 1e-3):
+                raise SystemExit("%s: %s sits %s in its own footprint's frame, %s sits %s.  Every "
+                                 "instance of one component sits the same way on its footprint, so a "
+                                 "pose that depends on the footprint's rotation on the board means the "
+                                 "flip line was mirrored in the board's y."
+                                 % (tag, name, pose, first[0], first[1]))
     return comps
 
 
 def sides(placed, zmid):
     """How many components have most of their points above the board's mid-plane, how many below."""
     out = {"above": 0, "below": 0}
-    for _n, _to, _mat, pts in placed:
+    for _n, _c, _to, _mat, pts in placed:
         above = sum(1 for p in pts if p[2] > zmid)
         out["above" if above * 2 >= len(pts) else "below"] += 1
     return out
@@ -531,6 +624,7 @@ def main():
     parts = board_parts(board)
     _text, ents = load_step(left)
     zmid, faces = slab_mid_plane(ents, parts)
+    check_pad_sense(parts, ents, faces[0])
     worst = check_lines(parts)
     print("flip lines checked against the board copper: %s"
           % ", ".join("%s worst mounting error %.4f mm" % kv for kv in sorted(worst.items())))
@@ -548,24 +642,27 @@ def main():
     print("board slab z %.3f..%.3f, mid-plane %.3f" % (faces[0], faces[1], zmid))
     print("components with most of their points above / below the mid-plane   left %s   right %s"
           % (sides(comps["left"], zmid), sides(comps["right"], zmid)))
-    report(comps, zmid)
+    report(comps, parts, zmid)
     return 0
 
 
-def report(comps, zmid):
-    """Show a few components in both files: a hotswap socket and the switch over it, a diode, the
-    RP2040 Zero, the TRRS jack.  x runs along the board's long edge, z through the board."""
+def report(comps, parts, zmid):
+    """Show a few components in both files: the box their geometry fills, which face of the board it
+    hangs on, and where it sits in the frame of its own footprint - the same numbers for every instance
+    of a component, whatever rotation that footprint carries on the board."""
     def side(pts):
         return "above" if sum(1 for p in pts if p[2] > zmid) * 2 >= len(pts) else "below"
 
-    for i, (name, _to, _mat, pts) in enumerate(comps["left"]):
-        if name not in ("S16", "D11", "U1", "J1"):
-            continue
-        lb, rb = bbox(pts), bbox(comps["right"][i][3])
-        print("  %-4s left  x %7.2f..%7.2f  z %6.2f..%6.2f %-6s   "
-              "right x %7.2f..%7.2f  z %6.2f..%6.2f %-6s"
-              % (name, lb[0], lb[3], lb[2], lb[5], side(pts),
-                 rb[0], rb[3], rb[2], rb[5], side(comps["right"][i][3])))
+    for name in ("S16", "S26", "D11", "D26", "U1", "J1"):
+        for i, (n, _c, _to, mat, pts) in enumerate(comps["left"]):
+            if n != name:
+                continue
+            rmat, rpts = comps["right"][i][3], comps["right"][i][4]
+            lb, rb = bbox(pts), bbox(rpts)
+            print("  %-4s   left  x %7.2f..%7.2f z %6.2f..%6.2f %-6s, on its footprint at (%6.2f, %6.2f, %6.2f)"
+                  % (name, lb[0], lb[3], lb[2], lb[5], side(pts), *footprint_pose(parts[name], mat)[0]))
+            print("       right  x %7.2f..%7.2f z %6.2f..%6.2f %-6s, on its footprint at (%6.2f, %6.2f, %6.2f)"
+                  % (rb[0], rb[3], rb[2], rb[5], side(rpts), *footprint_pose(parts[name], rmat)[0]))
 
 
 if __name__ == "__main__":
